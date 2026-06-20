@@ -1,7 +1,10 @@
 import pygame
 from constants import SCREEN_HEIGHT, SCREEN_WIDTH, PLAYER_RADIUS
-from logger import log_state
+from logger import log_state, log_event
 from player import Player
+from asteroid import Asteroid
+from asteroidfield import AsteroidField
+import sys
 
 def main():
     log_state()
@@ -11,8 +14,12 @@ def main():
     dt = 0.0
     drawable = pygame.sprite.Group()
     updatable = pygame.sprite.Group()
+    asteroids = pygame.sprite.Group()
+    Asteroid.containers = (asteroids, updatable, drawable)
     Player.containers = (updatable, drawable)
+    AsteroidField.containers = (updatable)
     playa = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
+    stroids = AsteroidField()
     while True:
         log_state()
         for event in pygame.event.get():
@@ -22,6 +29,11 @@ def main():
         for draws in drawable:
             draws.draw(screen)
         updatable.update(dt)
+        for stroid in asteroids:
+            if stroid.collides_with(playa):
+                log_event("player_hit")
+                print("Game over!")
+                sys.exit()
         pygame.display.flip()
         dt = clocky.tick(60) / 1000
         print(dt)
