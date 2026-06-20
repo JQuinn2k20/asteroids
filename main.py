@@ -9,6 +9,9 @@ def main():
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
     clocky = pygame.time.Clock()
     dt = 0.0
+    drawable = pygame.sprite.Group()
+    updatable = pygame.sprite.Group()
+    Player.containers = (updatable, drawable)
     playa = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
     while True:
         log_state()
@@ -16,7 +19,9 @@ def main():
             if event.type == pygame.QUIT:
                 return
         screen.fill("Black")
-        playa.draw(screen)
+        for draws in drawable:
+            draws.draw(screen)
+        updatable.update(dt)
         pygame.display.flip()
         dt = clocky.tick(60) / 1000
         print(dt)
