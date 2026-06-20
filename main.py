@@ -37,6 +37,11 @@ def main():
                 log_event("player_hit")
                 print("Game over!")
                 sys.exit()
+            for shoota in shots:
+                if shoota.collides_with(stroid):
+                    log_event("asteroid_shot")
+                    stroid.kill()
+                    shoota.kill()
         pygame.display.flip()
         dt = clocky.tick(60) / 1000
         print(dt)
